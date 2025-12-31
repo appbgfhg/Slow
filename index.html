@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Slow Down Device</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: #000;
+        }
+        #slow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: url('https://picsum.photos/id/1008/3000/2000') no-repeat center center;
+            background-size: cover;
+        }
+    </style>
+</head>
+<body>
+    <div id="slow"></div>
+
+    <script>
+        // Infinite loop to consume CPU
+        let i = 0;
+        while (true) {
+            i++;
+            // Heavy computation to make it even slower
+            let result = 0;
+            for (let j = 0; j < 10000000; j++) {
+                result += j * Math.sin(i) * Math.cos(i);
+            }
+            // Add to memory usage
+            let bigArray = new Array(1000000).fill(result);
+            // Force browser to keep rendering
+            document.getElementById('slow').style.background = 
+                `url('https://picsum.photos/id/${Math.floor(Math.random() * 10000)/100}/3000/2000') no-repeat center center`;
+        }
+    </script>
+</body>
+</html>
